@@ -30,7 +30,9 @@ App web instalable (PWA) para gimnasios: los alumnos siguen su rutina, registran
   <img src="docs/capturas/panel-ficha.png" alt="Ficha de un alumno" width="48%">
   <img src="docs/capturas/panel-cuotas.png" alt="Cuotas" width="48%">
   <img src="docs/capturas/panel-estadisticas.png" alt="Estadísticas" width="48%">
-  <img src="docs/capturas/recepcion.png" alt="Pantalla de recepción con QR" width="48%">
+  <img src="docs/capturas/panel-caja.png" alt="Caja" width="48%">
+  <img src="docs/capturas/recepcion.png" alt="Pantalla de recepción con QR y DNI" width="48%">
+  <img src="docs/capturas/recepcion-navidad.png" alt="Recepción en modo navideño" width="48%">
 </p>
 
 ## Qué hace
@@ -39,13 +41,20 @@ App web instalable (PWA) para gimnasios: los alumnos siguen su rutina, registran
 - Rutina del día y registro de cada serie (peso, repeticiones, "última vez") con temporizador de descanso.
 - Experiencia, niveles, recompensas, desafíos y ranking por grupos. La XP premia la constancia, no el peso levantado.
 - Progreso: evolución por ejercicio, marcas personales y hábitos.
-- Asistencia con un QR que rota cada 30 segundos en la pantalla de recepción.
+- Asistencia con un QR que rota cada 30 segundos en la pantalla de recepción, o con el DNI sin celular.
 - Pago de la cuota con comprobante y recordatorios push.
 
 **Profesores y administradores**
 - Alumnos, formularios de ingreso, notas privadas y alertas (sin rutina, sin entrenar, revisión pendiente).
 - Biblioteca de ejercicios y plantillas de rutina que se copian al asignarlas.
 - Cuotas, asistencia, mensajes, avisos, estadísticas y registro automático de errores.
+- Alta de socios con o sin app (DNI obligatorio), cuentas dadas de baja que se reactivan al cobrar y días de gracia configurables.
+- Caja diaria y mensual, venta de productos y stock, turnos con cupo, profesores (horas y liquidación) e informes exportables.
+- Cumpleaños de la semana en el panel, con saludo por WhatsApp.
+
+**Recepción**
+- Pantalla con QR y teclado para DNI, sonidos generados en el navegador (sin archivos de audio).
+- Festejo cuando entra alguien que cumple años, y modo navideño automático del 8/12 al 6/1 (nieve, guirnaldas, trineo) con un modo liviano que se activa solo en PCs lentas.
 
 ## Tecnologías
 
@@ -55,14 +64,14 @@ App web instalable (PWA) para gimnasios: los alumnos siguen su rutina, registran
 | PWA | Service worker con Workbox y actualización automática |
 | Datos y cuentas | Supabase: PostgreSQL y Auth |
 | Notificaciones | Web Push desde una Edge Function (Deno), con `pg_cron` y `pg_net` |
-| Pruebas | 62 pruebas de permisos y reglas sobre PGlite, sin internet |
+| Pruebas | 80 pruebas de permisos y reglas sobre PGlite, sin internet |
 
 ## Decisiones técnicas
 
 - **La seguridad está en la base.** Cada tabla tiene Row Level Security: manipular la app no da acceso a datos ajenos.
 - **Las reglas también.** XP, un entrenamiento por día, suspensión por cuota vencida y alta de cuentas se resuelven con funciones y triggers de PostgreSQL.
 - **Altas controladas.** Registrarse requiere una palabra clave diaria, y la cuenta se activa escaneando el QR del gimnasio.
-- **Base versionada.** 34 migraciones numeradas; las pruebas las ejecutan desde cero en cada corrida.
+- **Base versionada.** 52 migraciones numeradas; las pruebas las ejecutan desde cero en cada corrida.
 - **Sin servidor propio.** Sitio estático más Supabase.
 
 ## Derechos
