@@ -39,6 +39,7 @@ App web instalable (PWA) para gimnasios: los alumnos siguen su rutina, registran
 
 **Alumnos**
 - Rutina del día y registro de cada serie (peso, repeticiones, "última vez") con temporizador de descanso.
+- Quien tiene permiso del profe arma su propia rutina y la ajusta mientras entrena: cambiar o quitar ejercicios, sumar o quitar series.
 - Experiencia, niveles, recompensas, desafíos y ranking por grupos. La XP premia la constancia, no el peso levantado.
 - Progreso: evolución por ejercicio, marcas personales y hábitos.
 - Asistencia con un QR que rota cada 30 segundos en la pantalla de recepción, o con el DNI sin celular.
@@ -71,7 +72,7 @@ App web instalable (PWA) para gimnasios: los alumnos siguen su rutina, registran
 - **La seguridad está en la base.** Cada tabla tiene Row Level Security: manipular la app no da acceso a datos ajenos.
 - **Las reglas también.** XP, un entrenamiento por día, suspensión por cuota vencida y alta de cuentas se resuelven con funciones y triggers de PostgreSQL.
 - **Altas controladas.** Registrarse requiere una palabra clave diaria, y la cuenta se activa escaneando el QR del gimnasio.
-- **Base versionada.** 52 migraciones numeradas; las pruebas las ejecutan desde cero en cada corrida.
+- **Base versionada.** 53 migraciones numeradas; las pruebas las ejecutan desde cero en cada corrida.
 - **Sin servidor propio.** Sitio estático más Supabase.
 
 ## Derechos
